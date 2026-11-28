@@ -9,6 +9,8 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class TransactionParserTest {
 
@@ -108,6 +110,20 @@ class TransactionParserTest {
     @Test
     void nonNumericAmountIsInvalid() {
         assertEquals("bad amount 'abc'", onlyInvalid("T015,2026-10-18,Restaurant,Dining,abc,INR").reason());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"1E3", "1,000.00", "₹100", "12.", ".5", "--5", "5-", "NaN", "1 000"})
+    void amountMustBePlainDecimal(String amount) {
+        assertEquals("bad amount '" + amount + "'",
+                onlyInvalid("T1,2026-09-02,x,y,\"" + amount + "\",INR").reason());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"-2450.50", "85000.00", "+12", "0", "-0.01"})
+    void plainDecimalAmountsAreAccepted(String amount) {
+        TransactionParser.Result r = parse(HEADER, "T1,2026-09-02,x,y," + amount + ",INR");
+        assertEquals(new BigDecimal(amount), r.transactions().get(0).amount());
     }
 
     @Test
