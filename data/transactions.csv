@@ -1,0 +1,24 @@
+id,date,description,category,amount,currency
+T001,2026-09-02,Grocery store,Groceries,-2450.50,INR
+T002,2026-09-03,Salary September,Income,85000.00,INR
+T003,2026-09-05,Uber ride,Transport,-320.00,INR
+T004,2026-09-05,Uber ride,Transport,-320.00,INR
+T005,2026-09-11,Electricity bill,Utilities,-1875.25,INR
+T006,2026-09-14,Netflix,Entertainment,-649.00,INR
+T007,2026-09-20,Restaurant,Dining,-1840.00,INR
+T008,2026-09-28,Grocery store,groceries,-3120.75,INR
+T009,2026-10-01,Salary October,Income,85000.00,INR
+T010,2026-10-04,Metro card recharge,Transport,-500.00,INR
+T011,2026-10-07,,Shopping,-2999.00,INR
+T012,2026-10-09,Refund - shoes,Shopping,2999.00,INR
+T013,2026-10-12,Electricity bill,Utilities,-2010.00,INR
+T014,2026/10/15,Movie tickets,Entertainment,-780.00,INR
+T015,2026-10-18,Restaurant,Dining,abc,INR
+T016,2026-10-21,AWS invoice,Software,-12.40,USD
+T017,2026-10-25,Grocery store,Groceries,-2890.00,INR
+T018,2026-10-31,Rent,Housing,-22000.00,INR
+T001,2026-09-02,Grocery store,Groceries,-2450.50,INR
+T019,2026-11-02,Salary November,Income,85000.00,INR
+T020,2026-11-03,"Books, notebooks",Education,-1260.00,INR
+T021,2026-11-08,Uber ride,Transport,-410.00,INR
+T022,2026-11-15,Rent,Housing,-22000.00,INR
