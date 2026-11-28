@@ -6,7 +6,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Pattern;
 
 /**
  * Turns raw CSV lines into transactions. Never throws on bad data: each invalid row is
@@ -15,9 +14,6 @@ import java.util.regex.Pattern;
 public final class TransactionParser {
 
     static final String[] COLUMNS = {"id", "date", "description", "category", "amount", "currency"};
-
-    /** Optional sign, digits, optional decimal part. No exponent, thousands separator or symbol. */
-    private static final Pattern AMOUNT = Pattern.compile("[+-]?\\d+(\\.\\d+)?");
 
     public record Result(List<Transaction> transactions, List<SkippedRow> invalid) {}
 
@@ -70,11 +66,13 @@ public final class TransactionParser {
         }
 
         String rawAmount = f.get(4).trim();
-        // Plain decimal only: BigDecimal alone would also accept "1E3".
-        if (!AMOUNT.matcher(rawAmount).matches()) {
+        BigDecimal amount;
+        try {
+            // Any numeric form is fine (.5, 12., 1E3, +12); text, symbols and separators are not.
+            amount = new BigDecimal(rawAmount);
+        } catch (NumberFormatException e) {
             throw new InvalidRowException(id, "bad amount '" + rawAmount + "'");
         }
-        BigDecimal amount = new BigDecimal(rawAmount);
 
         return new Transaction(id, date, f.get(2).trim(), f.get(3).trim(), amount, f.get(5).trim());
     }

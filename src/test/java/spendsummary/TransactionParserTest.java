@@ -113,15 +113,15 @@ class TransactionParserTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1E3", "1,000.00", "₹100", "12.", ".5", "--5", "5-", "NaN", "1 000"})
-    void amountMustBePlainDecimal(String amount) {
+    @ValueSource(strings = {"abc", "1,000.00", "₹100", "--5", "5-", "NaN", "Infinity", "1 000", "12abc"})
+    void nonNumericAmountsAreInvalid(String amount) {
         assertEquals("bad amount '" + amount + "'",
                 onlyInvalid("T1,2026-09-02,x,y,\"" + amount + "\",INR").reason());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"-2450.50", "85000.00", "+12", "0", "-0.01"})
-    void plainDecimalAmountsAreAccepted(String amount) {
+    @ValueSource(strings = {"-2450.50", "85000.00", "+12", "0", "-0.01", ".5", "12.", "1E3", "-2.5e2"})
+    void anyNumericFormIsAccepted(String amount) {
         TransactionParser.Result r = parse(HEADER, "T1,2026-09-02,x,y," + amount + ",INR");
         assertEquals(new BigDecimal(amount), r.transactions().get(0).amount());
     }
